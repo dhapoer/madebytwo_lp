@@ -1,42 +1,25 @@
-# sv
+# madebytwo — photography agency landing page
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+SvelteKit landing page. Portfolio is pulled from a Pinterest board at build
+time; without credentials it shows bundled sample images.
 
-## Creating a project
-
-If you're seeing this, you've probably already done this step. Congrats!
-
-```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-npx sv@0.16.6 create --template minimal --types ts --install npm .
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
+## Develop
+```bash
+npm install
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
+## Go live with your real Pinterest board
+1. Create a Pinterest developer app at https://developers.pinterest.com → get App ID + secret.
+2. Generate an access token with `boards:read` and `pins:read` scopes.
+3. Copy `.env.example` to `.env` and fill in all four values.
+4. Find your board ID:
+   ```bash
+   node --env-file=.env --experimental-strip-types scripts/list-boards.ts
+   ```
+   Put the printed ID into `PINTEREST_BOARD_ID` in `.env`.
+5. `npm run build` — the portfolio now uses your live board.
 
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+## Edit the copy
+All text, pricing, WhatsApp number, and social links live in
+`src/lib/content.ts`. Edit that one file.
