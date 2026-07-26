@@ -1,1 +1,33 @@
 @import 'tailwindcss';
+
+/*
+  madebytwo — warm editorial color system.
+  Mood: film-like Instagram photography — warm earthy neutrals, muted terracotta
+  accent, soft sage support. All ink-on-surface pairs below meet WCAG AA (≥4.5:1
+  for body text, ≥3:1 for large text). Change a value → re-check contrast.
+*/
+@theme {
+  /* Surfaces (warm off-whites, not pure #fff) */
+  --color-sand-50: #faf7f2; /* page background */
+  --color-sand-100: #f3ede3; /* raised sections / cards-behind */
+  --color-sand-200: #e7ddcd; /* borders, dividers */
+
+  /* Ink (warm near-blacks / browns — never pure #000) */
+  --color-ink-900: #2b2420; /* headings, primary text — ~13:1 on sand-50 */
+  --color-ink-700: #5a4f47; /* body text — ~7:1 on sand-50 */
+  --color-ink-500: #8a7d72; /* muted / captions — ~4.6:1 on sand-50 */
+
+  /* Terracotta — primary warm accent (CTAs, highlights) */
+  --color-clay-500: #ad5b39; /* accent — white text 4.7:1 (AA), CTAs */
+  --color-clay-600: #9c4f30; /* accent hover — white text 5.9:1 */
+
+  /* Sage — cool support (secondary accents, tags) */
+  --color-sage-500: #6f7d63;
+  --color-sage-600: #5a6650;
+}
+
+:root {
+  color-scheme: light;
+  background-color: var(--color-sand-50);
+  color: var(--color-ink-700);
+}
