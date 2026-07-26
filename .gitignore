@@ -21,3 +21,8 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Hallmark skill install (not app code)
+/.agents
+/.claude/skills
+skills-lock.json

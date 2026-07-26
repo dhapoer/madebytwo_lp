@@ -14,7 +14,7 @@
 
 <button
 	onclick={toggleLang}
-	class="fixed top-4 right-4 z-50 rounded-full border border-white/40 bg-black/30 px-4 py-1.5 text-sm font-medium text-white backdrop-blur hover:bg-black/50"
+	class="fixed top-5 right-5 z-50 rounded-full border border-ink-50/20 bg-ground-950/40 px-4 py-1.5 text-sm font-medium tracking-wide text-ink-50 backdrop-blur-md transition-colors hover:border-clay-300/60 hover:text-clay-300"
 	aria-label="Switch language"
 >
 	{other.langLabel}

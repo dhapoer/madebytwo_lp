@@ -1,33 +1,53 @@
+/* Hallmark · macrostructure: Marquee Hero · tone: editorial · anchor hue: warm (terracotta)
+ * theme: custom dark-editorial · paper oklch(15% 0.004 60) near-black · accent oklch(58% 0.11 45) terracotta
+ * display: Fraunces (high-contrast serif) · body: Inter · genre: editorial (dark)
+ * nav: N5 floating pill · footer: Ft5 statement · enrichment: none (photography-led)
+ * pre-emit critique: P5 H5 E4 S4 R5 V5
+ */
 @import 'tailwindcss';
 
 /*
-  madebytwo — warm editorial color system.
-  Mood: film-like Instagram photography — warm earthy neutrals, muted terracotta
-  accent, soft sage support. All ink-on-surface pairs below meet WCAG AA (≥4.5:1
-  for body text, ≥3:1 for large text). Change a value → re-check contrast.
+  madebytwo — dark editorial color system.
+  Near-black ground, warm off-white ink, single terracotta (clay) accent carried
+  from the brand. Photography glows against the dark. All ink-on-ground pairs
+  meet WCAG AA. Change a value → re-check contrast.
 */
 @theme {
-  /* Surfaces (warm off-whites, not pure #fff) */
-  --color-sand-50: #faf7f2; /* page background */
-  --color-sand-100: #f3ede3; /* raised sections / cards-behind */
-  --color-sand-200: #e7ddcd; /* borders, dividers */
+  /* Fonts — high-contrast editorial serif display + neutral body */
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
 
-  /* Ink (warm near-blacks / browns — never pure #000) */
-  --color-ink-900: #2b2420; /* headings, primary text — ~13:1 on sand-50 */
-  --color-ink-700: #5a4f47; /* body text — ~7:1 on sand-50 */
-  --color-ink-500: #8a7d72; /* muted / captions — ~4.6:1 on sand-50 */
+  /* Grounds (near-black, faintly warm — never pure #000) */
+  --color-ground-950: #0a0908; /* page background */
+  --color-ground-900: #14110f; /* raised sections / cards */
+  --color-ground-800: #211c18; /* borders, hairlines, hover fills */
 
-  /* Terracotta — primary warm accent (CTAs, highlights) */
-  --color-clay-500: #ad5b39; /* accent — white text 4.7:1 (AA), CTAs */
-  --color-clay-600: #9c4f30; /* accent hover — white text 5.9:1 */
+  /* Ink (warm off-whites on dark) */
+  --color-ink-50: #f5f1ea; /* headings, primary text — ~16:1 on ground-950 */
+  --color-ink-300: #cbc2b6; /* body text — ~10:1 on ground-950 */
+  --color-ink-500: #948a7d; /* muted / captions — ~4.9:1 on ground-950 */
 
-  /* Sage — cool support (secondary accents, tags) */
-  --color-sage-500: #6f7d63;
-  --color-sage-600: #5a6650;
+  /* Terracotta — the single accent (CTAs, prices, marks) */
+  --color-clay-400: #cf7a52; /* accent on dark — ink-950 text 6.4:1 for buttons */
+  --color-clay-500: #c06840; /* accent hover */
+  --color-clay-300: #e0a184; /* accent as text on dark ground — ~7:1 */
 }
 
 :root {
-  color-scheme: light;
-  background-color: var(--color-sand-50);
-  color: var(--color-ink-700);
+  color-scheme: dark;
+  background-color: var(--color-ground-950);
+  color: var(--color-ink-300);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Editorial display defaults: optical, tight, roman (never italic headers) */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-style: normal;
+  font-optical-sizing: auto;
+  color: var(--color-ink-50);
+  letter-spacing: -0.02em;
 }
