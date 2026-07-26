@@ -1,9 +1,7 @@
-import {
-  PINTEREST_APP_ID,
-  PINTEREST_APP_SECRET,
-  PINTEREST_ACCESS_TOKEN,
-  PINTEREST_BOARD_ID
-} from '$env/static/private';
+// Dynamic (not static) private env: missing keys are `undefined` instead of a
+// build-time missing-export error, so a clean build with no .env still works
+// (falls back to sample pins).
+import { env } from '$env/dynamic/private';
 
 export type Pin = { id: string; imageUrl: string; link: string; alt: string };
 
@@ -11,7 +9,10 @@ const API_BASE = 'https://api.pinterest.com/v5';
 
 export function hasCredentials(): boolean {
   return Boolean(
-    PINTEREST_APP_ID && PINTEREST_APP_SECRET && PINTEREST_ACCESS_TOKEN && PINTEREST_BOARD_ID
+    env.PINTEREST_APP_ID &&
+      env.PINTEREST_APP_SECRET &&
+      env.PINTEREST_ACCESS_TOKEN &&
+      env.PINTEREST_BOARD_ID
   );
 }
 
@@ -50,8 +51,8 @@ export function normalizePins(rawItems: unknown[], fallbackAlt: string): Pin[] {
 }
 
 export async function fetchPins(): Promise<Pin[]> {
-  const res = await fetch(`${API_BASE}/boards/${PINTEREST_BOARD_ID}/pins`, {
-    headers: { Authorization: `Bearer ${PINTEREST_ACCESS_TOKEN}` }
+  const res = await fetch(`${API_BASE}/boards/${env.PINTEREST_BOARD_ID}/pins`, {
+    headers: { Authorization: `Bearer ${env.PINTEREST_ACCESS_TOKEN}` }
   });
   if (!res.ok) {
     throw new Error(`Pinterest ${res.status}: ${await res.text()}`);
