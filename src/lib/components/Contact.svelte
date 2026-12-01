@@ -1,29 +1,22 @@
 <script lang="ts">
   import { shared, copy, waHref } from '$lib/content';
-  import { langState } from '$lib/lang.svelte';
-  import SocialIcon from './SocialIcon.svelte';
-  const t = $derived(copy[langState.current]);
+  import { getLang } from '$lib/lang';
+  const t = $derived(copy[getLang()]);
 </script>
 
-<section id="contact" class="border-t border-ground-800 px-6 py-28 sm:px-10 sm:py-36">
-  <div class="mx-auto max-w-6xl">
-    <h2 class="max-w-[16ch] text-4xl font-normal leading-[1.05] text-ink-50 [overflow-wrap:anywhere] sm:text-6xl lg:text-7xl">
-      {t.contactHeading}
-    </h2>
-    <div class="mt-10 flex flex-col items-start gap-8 sm:flex-row sm:items-center sm:justify-between">
-      <a href={waHref(t.whatsappMessage)} target="_blank" rel="noopener"
-         class="inline-flex items-center gap-2.5 rounded-full bg-clay-400 px-8 py-3.5 text-sm font-semibold text-ground-950 transition-colors hover:bg-clay-500">
-        <SocialIcon name="whatsapp" />
-        {t.whatsappLabel}
-      </a>
-      <div class="flex gap-6 text-ink-500">
-        {#each shared.socials as s}
-          <a href={s.url} target="_blank" rel="noopener" aria-label={s.label} title={s.label} class="transition-colors hover:text-clay-300">
-            <SocialIcon name={s.icon} />
-          </a>
-        {/each}
-      </div>
-    </div>
-    <p class="mt-20 border-t border-ground-800 pt-8 text-sm text-ink-500">© {new Date().getFullYear()} {shared.name}</p>
-  </div>
-</section>
+<footer class="pad">
+  <h2>{t.endHeading}</h2>
+  <a class="btn" href={waHref(t.whatsappMessage)} target="_blank" rel="noopener">{t.whatsappLabel}</a>
+  <p><a href={shared.instagram} target="_blank" rel="noopener">@madebytwo.id</a> · madebytwo.id · Bali, Indonesia</p>
+</footer>
+
+<style>
+  footer { background: var(--o); color: var(--paper); text-align: center; display: grid; justify-items: center; gap: 2rem; }
+  h2 { font-size: clamp(3rem, 12vw, 11rem); margin: 0; }
+  .btn { background: var(--paper); color: var(--o-text); padding: 1rem 2rem; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 1.1rem; }
+  /* Small text: ink on orange (6.2:1); white would be 3.1:1. */
+  p { color: var(--ink); }
+  p a { text-decoration: none; }
+  .btn:hover { background: var(--ink); color: var(--paper); }
+  :focus-visible { outline-color: var(--paper); }
+</style>

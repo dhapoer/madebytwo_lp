@@ -1,10 +1,8 @@
 [
-  { "id": "s1", "imageUrl": "https://picsum.photos/seed/mbt1/600/800", "link": "https://pinterest.com", "alt": "Portfolio sample 1" },
-  { "id": "s2", "imageUrl": "https://picsum.photos/seed/mbt2/600/600", "link": "https://pinterest.com", "alt": "Portfolio sample 2" },
-  { "id": "s3", "imageUrl": "https://picsum.photos/seed/mbt3/600/900", "link": "https://pinterest.com", "alt": "Portfolio sample 3" },
-  { "id": "s4", "imageUrl": "https://picsum.photos/seed/mbt4/600/700", "link": "https://pinterest.com", "alt": "Portfolio sample 4" },
-  { "id": "s5", "imageUrl": "https://picsum.photos/seed/mbt5/600/850", "link": "https://pinterest.com", "alt": "Portfolio sample 5" },
-  { "id": "s6", "imageUrl": "https://picsum.photos/seed/mbt6/600/600", "link": "https://pinterest.com", "alt": "Portfolio sample 6" },
-  { "id": "s7", "imageUrl": "https://picsum.photos/seed/mbt7/600/750", "link": "https://pinterest.com", "alt": "Portfolio sample 7" },
-  { "id": "s8", "imageUrl": "https://picsum.photos/seed/mbt8/600/950", "link": "https://pinterest.com", "alt": "Portfolio sample 8" }
+  {"id": "s1", "imageUrl": "/shoots/shoot-1.jpg", "link": "https://www.instagram.com/madebytwo.id/", "alt": "Couple laughing on a grass field with daisy balloons", "width": 900, "height": 1125},
+  {"id": "s2", "imageUrl": "/shoots/shoot-2.jpg", "link": "https://www.instagram.com/madebytwo.id/", "alt": "Couple in black outfits posing in a studio with lighting equipment", "width": 900, "height": 1125},
+  {"id": "s3", "imageUrl": "/shoots/shoot-3.jpg", "link": "https://www.instagram.com/madebytwo.id/", "alt": "Couple painting on canvases under a tree", "width": 900, "height": 1125},
+  {"id": "s4", "imageUrl": "/shoots/shoot-4.jpg", "link": "https://www.instagram.com/madebytwo.id/", "alt": "Couple in Chinese wedding outfits with red paper cutouts", "width": 900, "height": 1027},
+  {"id": "s5", "imageUrl": "/shoots/shoot-5.jpg", "link": "https://www.instagram.com/madebytwo.id/", "alt": "Man laughing with hands on hips while his partner looks on", "width": 900, "height": 1125},
+  {"id": "s6", "imageUrl": "/shoots/shoot-6.jpg", "link": "https://www.instagram.com/madebytwo.id/", "alt": "Couple laughing together under a white duvet", "width": 900, "height": 1036}
 ]
