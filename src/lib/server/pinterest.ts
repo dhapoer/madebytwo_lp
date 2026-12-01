@@ -3,7 +3,8 @@
 // (falls back to sample pins).
 import { env } from '$env/dynamic/private';
 
-export type Pin = { id: string; imageUrl: string; link: string; alt: string };
+// width/height are optional: they let the browser reserve space before the image loads.
+export type Pin = { id: string; imageUrl: string; link: string; alt: string; width?: number; height?: number };
 
 const API_BASE = 'https://api.pinterest.com/v5';
 
@@ -16,16 +17,18 @@ export function hasCredentials(): boolean {
   );
 }
 
+type PinImage = { url?: string; width?: number; height?: number };
+
 // Pick the largest image by pixel width from a v5 pin's media.images map.
-function largestImageUrl(images: Record<string, { url?: string }> | undefined): string | undefined {
+function largestImage(images: Record<string, PinImage> | undefined): PinImage | undefined {
   if (!images) return undefined;
-  let best: { width: number; url: string } | undefined;
+  let best: { key: number; img: PinImage } | undefined;
   for (const [key, val] of Object.entries(images)) {
     const width = parseInt(key, 10); // keys look like "600x", "1200x"
     if (!val?.url || Number.isNaN(width)) continue;
-    if (!best || width > best.width) best = { width, url: val.url };
+    if (!best || width > best.key) best = { key: width, img: val };
   }
-  return best?.url;
+  return best?.img;
 }
 
 export function normalizePins(rawItems: unknown[], fallbackAlt: string): Pin[] {
@@ -36,13 +39,15 @@ export function normalizePins(rawItems: unknown[], fallbackAlt: string): Pin[] {
       title?: string;
       description?: string;
       link?: string;
-      media?: { images?: Record<string, { url?: string }> };
+      media?: { images?: Record<string, PinImage> };
     };
-    const imageUrl = largestImageUrl(p.media?.images);
-    if (!p.id || !imageUrl) continue; // skip unusable pins
+    const img = largestImage(p.media?.images);
+    if (!p.id || !img?.url) continue; // skip unusable pins
     pins.push({
       id: p.id,
-      imageUrl,
+      imageUrl: img.url,
+      width: img.width,
+      height: img.height,
       link: p.link ?? `https://pinterest.com/pin/${p.id}`,
       alt: p.title?.trim() || p.description?.trim() || fallbackAlt
     });

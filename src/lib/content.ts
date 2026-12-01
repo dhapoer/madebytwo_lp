@@ -1,73 +1,55 @@
 // Shared, non-translatable data (same in every language).
 export const shared = {
-  name: 'madebytwo',
-  whatsapp: '15551234567', // E.164 digits only, no +
-  coverImage: 'https://picsum.photos/seed/mbthero/1600/900',
-  socials: [
-    { label: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/madebytwo.id/' },
-    { label: 'Pinterest', icon: 'pinterest', url: 'https://pinterest.com/madebytwo' },
-    { label: 'Threads', icon: 'threads', url: 'https://www.threads.com/@madebytwo.id' }
+  name: 'Made by two',
+  whatsapp: '15551234567', // TODO real number — E.164 digits only, no +
+  instagram: 'https://www.instagram.com/madebytwo.id/',
+  siteUrl: 'https://madebytwo.id', // production origin, no trailing slash
+  ogImage: '/og.jpg', // 1200×630, cropped from shoot-1
+  ogImageAlt: 'Couple laughing on a grass field with daisy balloons',
+  // Profiles that identify the studio (schema.org sameAs)
+  sameAs: [
+    'https://www.instagram.com/madebytwo.id/',
+    'https://pinterest.com/madebytwo',
+    'https://www.threads.com/@madebytwo.id'
+  ],
+  // Each person's own profiles (schema.org Person.sameAs)
+  team: [
+    { name: 'Christo Christian', jobTitle: 'Photographer', sameAs: ['https://www.instagram.com/by.christochristian/'] },
+    { name: 'Gabby Arenda', jobTitle: 'Makeup artist', sameAs: ['https://www.instagram.com/bygabbyarenda/'] }
   ]
 };
 
-// Per-language copy. Keys are identical across languages so components read content[lang].xxx.
-export const copy = {
-  id: {
-    langLabel: 'ID',
-    tagline: 'Studio fotografi untuk pernikahan, potret & brand.',
-    hero: { ctaLabel: 'Pesan sesi foto' },
-    about: {
-      heading: 'Dua fotografer, satu visi',
-      body: 'Kami studio berdua yang mengabadikan pernikahan, potret, dan cerita brand dengan gaya natural dan editorial. Setiap sesi kami foto dan edit sendiri — tanpa dioper, tanpa basa-basi.'
-    },
-    servicesHeading: 'Yang kami foto',
-    services: [
-      { title: 'Pernikahan', description: 'Liputan seharian penuh, dua fotografer, edit yang bercerita.' },
-      { title: 'Potret', description: 'Individu, pasangan, dan keluarga — di lokasi atau di studio.' },
-      { title: 'Brand & Produk', description: 'Foto komersial untuk menu, lookbook, dan kampanye.' }
-    ],
-    portfolioHeading: 'Portofolio',
-    pricingHeading: 'Harga',
-    pricing: [
-      { name: 'Essentials', price: 'mulai $600', features: ['Sesi 2 jam', '1 lokasi', '40 foto teredit', 'Galeri online'] },
-      { name: 'Signature', price: 'mulai $1.400', features: ['Liputan setengah hari', '2 lokasi', '120 foto teredit', 'Dua fotografer'] },
-      { name: 'Full Story', price: 'mulai $2.800', features: ['Liputan seharian penuh', 'Lokasi tanpa batas', '400+ foto teredit', 'Album highlight'] }
-    ],
-    contactHeading: 'Ayo bekerja sama',
-    whatsappLabel: 'Chat via WhatsApp',
-    whatsappMessage: 'Halo madebytwo! Saya mau tanya soal pemesanan foto.'
-  },
-  en: {
-    langLabel: 'EN',
-    tagline: 'A photography studio for weddings, portraits & brands.',
-    hero: { ctaLabel: 'Book a shoot' },
-    about: {
-      heading: 'Two photographers, one vision',
-      body: 'We are a two-person studio capturing weddings, portraits, and brand stories with a natural, editorial style. Every shoot is shot and edited by us — no handoffs, no filler.'
-    },
-    servicesHeading: 'What we shoot',
-    services: [
-      { title: 'Weddings', description: 'Full-day coverage, two shooters, a story-driven edit.' },
-      { title: 'Portraits', description: 'Individuals, couples, and families — on location or in studio.' },
-      { title: 'Brand & Product', description: 'Commercial imagery for menus, lookbooks, and campaigns.' }
-    ],
-    portfolioHeading: 'Portfolio',
-    pricingHeading: 'Pricing',
-    pricing: [
-      { name: 'Essentials', price: 'from $600', features: ['2-hour session', '1 location', '40 edited photos', 'Online gallery'] },
-      { name: 'Signature', price: 'from $1,400', features: ['Half-day coverage', '2 locations', '120 edited photos', 'Two photographers'] },
-      { name: 'Full Story', price: 'from $2,800', features: ['Full-day coverage', 'Unlimited locations', '400+ edited photos', 'Highlight album'] }
-    ],
-    contactHeading: "Let's work together",
-    whatsappLabel: 'Chat on WhatsApp',
-    whatsappMessage: "Hi madebytwo! I'd like to ask about a photography booking."
-  }
+type Pkg = { name: string; body: string; price: string; before?: string; after?: string };
+
+// Page copy. English only for now (foreign couples first); the Indonesian draft is in git history (70f2d6f).
+export const t = {
+  title: 'Made by two · Bali prewedding & wedding photo',
+  description: 'Photo, video and makeup for your Bali prewedding, couple and wedding shoots. Shot by Christo, styled by Gabby.',
+  nav: { work: 'Work', packages: 'Packages', how: 'How' },
+  talk: 'Let’s talk',
+  heroCta: 'Book a shoot',
+  sub: 'Your sweetest moment is handled by',
+  workHeading: 'Recent shoots',
+  packagesHeading: 'Packages',
+  packagesNote: 'Prices in USD, rupiah available for local clients. For prewedding, maternity, family and personal shoots.',
+  packages: [
+    { name: 'Couple Session', body: '2-hour photo session #bychrist, makeup and hairdo #bygabbyarenda, 75 edited photos, files in Drive for 14 days.', price: '$300' },
+    { name: 'Extra theme', body: 'New hairdo, makeup retouch and 50 more edited photos.', price: '$150', after: 'per theme' },
+    { name: 'Videographer', body: 'A glimpse under 1 minute, plus a 2 to 3 minute cinematic film.', price: '$210' },
+    { name: 'Wedding', body: 'Photo, video and makeup. Choose intimate, half day or full day. Dates held with a 50% deposit.', price: '$1,000', before: 'starting from' }
+  ] as Pkg[],
+  howHeading: 'How to book',
+  steps: [
+    'Message us your date, place in Bali and the mood you want.',
+    'Lock the date with a 50% deposit. We plan the theme and time of day together.',
+    'Show up. We handle makeup, shooting and posing. Files arrive by Drive.'
+  ],
+  endHeading: 'Let’s make it.',
+  whatsappLabel: 'Book via WhatsApp',
+  whatsappMessage: 'Hi Made by Two! I would like to book a shoot in Bali. Date: '
 };
 
-export type Lang = keyof typeof copy;
-export type Copy = (typeof copy)[Lang];
-
-// wa.me link with a URL-encoded, language-specific prefilled message.
+// wa.me link with a URL-encoded prefilled message.
 export function waHref(message: string): string {
   return `https://wa.me/${shared.whatsapp}?text=${encodeURIComponent(message)}`;
 }

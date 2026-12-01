@@ -1,53 +1,43 @@
-/* Hallmark · macrostructure: Marquee Hero · tone: editorial · anchor hue: warm (terracotta)
- * theme: custom dark-editorial · paper oklch(15% 0.004 60) near-black · accent oklch(58% 0.11 45) terracotta
- * display: Fraunces (high-contrast serif) · body: Inter · genre: editorial (dark)
- * nav: N5 floating pill · footer: Ft5 statement · enrichment: none (photography-led)
- * pre-emit critique: P5 H5 E4 S4 R5 V5
+/* Hallmark · macrostructure: Marquee Hero · tone: editorial · anchor hue: warm (orange)
+ * theme: custom light · paper #fff · accent #ff5a0a (fills) / #cc4200 (text) · font: Inter Tight (single family)
+ * genre: editorial · nav: N1a (kept from design) · footer: Ft5 statement · enrichment: three.js wireframe rings
+ * gate 6 exception: centred hero kept by design (source: web_madebytwo.html)
+ * contrast: pass (40–41) · mobile: pass (34, 49–51)
+ * pre-emit critique: P4 H4 E4 S4 R4 V3
  */
 @import 'tailwindcss';
 
-/*
-  madebytwo — dark editorial color system.
-  Near-black ground, warm off-white ink, single terracotta (clay) accent carried
-  from the brand. Photography glows against the dark. All ink-on-ground pairs
-  meet WCAG AA. Change a value → re-check contrast.
-*/
-@theme {
-  /* Fonts — high-contrast editorial serif display + neutral body */
-  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-
-  /* Grounds (near-black, faintly warm — never pure #000) */
-  --color-ground-950: #0a0908; /* page background */
-  --color-ground-900: #14110f; /* raised sections / cards */
-  --color-ground-800: #211c18; /* borders, hairlines, hover fills */
-
-  /* Ink (warm off-whites on dark) */
-  --color-ink-50: #f5f1ea; /* headings, primary text — ~16:1 on ground-950 */
-  --color-ink-300: #cbc2b6; /* body text — ~10:1 on ground-950 */
-  --color-ink-500: #948a7d; /* muted / captions — ~4.9:1 on ground-950 */
-
-  /* Terracotta — the single accent (CTAs, prices, marks) */
-  --color-clay-400: #cf7a52; /* accent on dark — ink-950 text 6.4:1 for buttons */
-  --color-clay-500: #c06840; /* accent hover */
-  --color-clay-300: #e0a184; /* accent as text on dark ground — ~7:1 */
-}
-
+/* madebytwo — light editorial: white ground, near-black ink, single orange accent. */
 :root {
-  color-scheme: dark;
-  background-color: var(--color-ground-950);
-  color: var(--color-ink-300);
-  font-family: var(--font-body);
-  -webkit-font-smoothing: antialiased;
+  --o: #ff5a0a; /* fills, rules, rings, large display only — 3.1:1 on white */
+  --o-text: #cc4200; /* orange for text: 4.8:1 on white, 4.4:1 on --tint */
+  --ink: #160b05;
+  --line: #eadfd8;
+  --tint: #fff1e8;
+  --paper: #fff;
+  --sans: 'Inter Tight', 'Helvetica Neue', Arial, system-ui, sans-serif;
 }
 
-/* Editorial display defaults: optical, tight, roman (never italic headers) */
-h1,
-h2,
-h3 {
-  font-family: var(--font-display);
-  font-style: normal;
-  font-optical-sizing: auto;
-  color: var(--color-ink-50);
-  letter-spacing: -0.02em;
+/* In a layer so Tailwind utilities can still override these. */
+@layer base {
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  /* clip, not hidden: hidden would break position: fixed/sticky descendants */
+  html, body { overflow-x: clip; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--o); outline-offset: 3px; }
+  /* Shared interaction feel: quick colour changes, a 1px press. Focus ring is not transitioned. */
+  a, button { transition: color 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out, opacity 150ms ease-out; }
+  a:active, button:active { transform: translateY(1px); }
+  h1, h2, h3 { font-weight: 600; letter-spacing: -0.04em; line-height: 0.95; overflow-wrap: anywhere; min-width: 0; }
+  h2 { font-size: clamp(2.2rem, 6vw, 5rem); margin-bottom: 3rem; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 }
+
+.pad { padding: clamp(4rem, 10vw, 9rem) clamp(1.2rem, 5vw, 4rem); }
