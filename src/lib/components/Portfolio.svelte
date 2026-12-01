@@ -1,9 +1,7 @@
 <script lang="ts">
   import type { Pin } from '$lib/server/pinterest';
-  import { copy } from '$lib/content';
-  import { getLang } from '$lib/lang';
+  import { t } from '$lib/content';
   let { pins }: { pins: Pin[] } = $props();
-  const t = $derived(copy[getLang()]);
 </script>
 
 <section class="pad" id="work">

@@ -1,5 +1,7 @@
 # Site structure
 
+> **Decision 2026-12-01: English first.** The site targets foreign couples for now. Indonesian pages (`/id`, rupiah pricing, ID location guides) are deferred; treat every ID item below as a later phase. The Indonesian copy draft is in git history (`70f2d6f`).
+
 Small on purpose: about 14 URLs in year one, every page backed by real shoots. Local-service quality gates apply: service pages 800+ unique words, location pages 500+ words with original photos only, and well under the 30-page location warning.
 
 ## URL hierarchy

@@ -1,8 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { copy, waHref } from '$lib/content';
-  import { getLang } from '$lib/lang';
-  const t = $derived(copy[getLang()]);
+  import { t, waHref } from '$lib/content';
 
   let canvas: HTMLCanvasElement;
   let hero: HTMLElement;

@@ -1,7 +1,5 @@
 <script lang="ts">
-  import { copy } from '$lib/content';
-  import { getLang } from '$lib/lang';
-  const t = $derived(copy[getLang()]);
+  import { t } from '$lib/content';
 </script>
 
 <section class="pad" id="packages">

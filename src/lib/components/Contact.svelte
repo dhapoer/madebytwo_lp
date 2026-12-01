@@ -1,7 +1,5 @@
 <script lang="ts">
-  import { shared, copy, waHref } from '$lib/content';
-  import { getLang } from '$lib/lang';
-  const t = $derived(copy[getLang()]);
+  import { shared, t, waHref } from '$lib/content';
 </script>
 
 <footer class="pad">

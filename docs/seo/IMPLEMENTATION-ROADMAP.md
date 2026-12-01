@@ -1,5 +1,7 @@
 # Implementation roadmap
 
+> **Decision 2026-12-01: English first.** The site targets foreign couples for now. Indonesian pages (`/id`, rupiah pricing, ID location guides) are deferred; treat every ID item below as a later phase. The Indonesian copy draft is in git history (`70f2d6f`).
+
 Owner key: **Dev** = code in this repo · **Studio** = Christo/Gabby · **Both**.
 
 ## Phase 0: launch blockers (before going live)

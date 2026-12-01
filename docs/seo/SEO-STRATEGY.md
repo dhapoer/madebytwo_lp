@@ -2,6 +2,8 @@
 
 _Drafted 2026-12-01. Site not launched yet. Template: local-service (adapted for a destination photo studio)._
 
+> **Decision 2026-12-01: English first.** The site targets foreign couples for now. Indonesian pages (`/id`, rupiah pricing, ID location guides) are deferred; treat every ID item below as a later phase. The Indonesian copy draft is in git history (`70f2d6f`).
+
 ## 1. Discovery
 
 **Business.** Two-person studio in Bali: photo by Christo (#bychrist), makeup and hair by Gabby (#bygabbyarenda), plus video. Prewedding, couple, maternity, family and wedding shoots. Booking happens on WhatsApp; there is no checkout.

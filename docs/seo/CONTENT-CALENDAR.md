@@ -1,5 +1,7 @@
 # Content calendar
 
+> **Decision 2026-12-01: English first.** The site targets foreign couples for now. Indonesian pages (`/id`, rupiah pricing, ID location guides) are deferred; treat every ID item below as a later phase. The Indonesian copy draft is in git history (`70f2d6f`).
+
 Budget: **2–4 hours a week**, two people. One substantial piece a month, built from shoots already delivered. No generic blog.
 
 Each "story" needs the couple's written OK, 8–12 photos, and about 500 words: location, time of day, outfits, makeup look, one quote from the couple.

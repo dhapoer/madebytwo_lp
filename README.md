@@ -2,7 +2,7 @@
 
 Landing page for **madebytwo**, a two-person studio in Bali: photo by Christo Christian, makeup and hair by Gabby Arenda, plus video. Prewedding, couple and wedding shoots, booked over WhatsApp.
 
-The site is one page in two languages (English at `/`, Indonesian at `/id`). It's built with SvelteKit, fully prerendered to static HTML, and served from Cloudflare.
+The site is a single English page aimed at couples travelling to Bali. It's built with SvelteKit, fully prerendered to static HTML, and served from Cloudflare. Indonesian is planned for later; the draft copy is in git history (commit `70f2d6f`).
 
 > **Before launch:** the WhatsApp number in `src/lib/content.ts` (`shared.whatsapp`) is still a placeholder, so every booking button points to a fake number.
 
@@ -26,7 +26,7 @@ npm run dev        # http://localhost:5173
 Almost everything you'd want to change lives in **`src/lib/content.ts`**:
 
 - `shared`: studio name, WhatsApp number, site URL, link-preview image, social profiles, and the team (names, roles, Instagram).
-- `copy.en` / `copy.id`: every piece of page text in each language, including page titles, descriptions, packages with prices, and booking steps. Both languages must have the same keys.
+- `t`: every piece of page text, including the page title, description, packages with prices, and booking steps.
 
 Prices in the business details that search engines read are generated from the package list, so a price only has to be changed in one place.
 
@@ -55,32 +55,27 @@ The link-preview image for WhatsApp, Instagram and other link previews is `stati
 ```
 src/
 ├── app.css                     colour/type variables and base styles (Hallmark stamp at the top)
-├── app.html                    HTML shell; <html lang="%lang%"> is filled in per page
-├── hooks.server.ts             writes en/id into <html lang> at build time
-├── params/lang.ts              only "id" is a valid language prefix
+├── app.html                    HTML shell
 ├── lib/
 │   ├── content.ts              all copy, prices, contact and team data
-│   ├── lang.ts                 getLang() from the URL + the hreflang list
 │   ├── components/             Hero (three.js rings), Portfolio, Pricing, Contact
 │   └── server/                 Pinterest fetch + sample fallback (+ test)
 └── routes/
-    ├── +layout.svelte          fixed header + language link
-    ├── [[lang=lang]]/          the page itself, at / and /id
-    │   └── +page.svelte        head tags: canonical, hreflang, Open Graph, JSON-LD
-    └── sitemap.xml/+server.ts  sitemap with language alternates
+    ├── +layout.svelte          fixed header
+    ├── +page.svelte            the page; head tags: canonical, Open Graph, JSON-LD
+    └── sitemap.xml/+server.ts  sitemap
 static/                         robots.txt, og.jpg, shoots/
 docs/seo/                       SEO strategy, competitors, site structure, roadmap
 ```
 
 ## SEO
 
-Each page ships with:
+The page ships with:
 - a canonical URL;
-- hreflang links between `/` and `/id`;
 - Open Graph and Twitter tags;
 - a `ProfessionalService` JSON-LD block listing the packages with prices and Christo and Gabby with their Instagram profiles.
 
-`sitemap.xml` is generated at build time from the same language list as the hreflang links, so the two can't drift.
+`sitemap.xml` is generated at build time.
 
 The full plan and roadmap are in [`docs/seo/`](docs/seo/SEO-STRATEGY.md).
 
